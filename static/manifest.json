@@ -1,0 +1,9 @@
+{
+  "name": "People OSINT Console",
+  "short_name": "PeopleOSINT",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b12",
+  "theme_color": "#070b12",
+  "description": "Zero-API-Key People OSINT Telemetry & Dossier Console"
+}

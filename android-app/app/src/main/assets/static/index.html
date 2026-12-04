@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b12" />
+  <title>PEOPLE-OSINT // Telemetry &amp; Dossier Console</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-pulse" aria-hidden="true"></div>
+      <div>
+        <h1>PEOPLE-OSINT <span class="tag">CONSOLE v1.0</span></h1>
+        <p class="subtitle">Zero-API-Key Passive Footprint &amp; Correlation Workbench</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="pill" id="sse-status" title="Live Server-Sent Events stream">
+        <span class="dot"></span>
+        <span id="sse-label">Connecting...</span>
+      </div>
+      <div class="pill" id="tools-health">
+        <span class="mono" id="tools-count">0/16</span> Tools Ready
+      </div>
+      <button type="button" class="btn btn-ghost" id="btn-settings" title="AI Provider &amp; Model Settings">
+        Agent Settings
+      </button>
+      <button type="button" class="btn btn-danger btn-sm" id="btn-wipe" title="Clear all saved sessions on device">
+        Wipe Sessions
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Target & Execution Control Bar -->
+    <section class="panel control-panel" aria-labelledby="seed-heading">
+      <div class="panel-head">
+        <h2 id="seed-heading">01 // Target Seed &amp; Execution</h2>
+        <div class="actions" style="align-items:center;">
+          <select id="history-select" aria-label="Load past session" style="padding:0.35rem 0.6rem;font-size:0.8rem;">
+            <option value="">Past Sessions...</option>
+          </select>
+          <span class="mono muted" id="session-badge">No active session</span>
+        </div>
+      </div>
+
+      <form id="seed-form" class="seed-form" style="display:grid;gap:0.9rem;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0.75rem;">
+          <div class="field">
+            <label for="seed-email">Email Address</label>
+            <input id="seed-email" type="text" placeholder="target@gmail.com" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="seed-username">Username / Handle</label>
+            <input id="seed-username" type="text" placeholder="@handle or handle" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="seed-full_name">Full Name</label>
+            <input id="seed-full_name" type="text" placeholder="Jane Doe" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="seed-location">Location (City / State)</label>
+            <input id="seed-location" type="text" placeholder="Austin, TX" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="seed-phone">Phone Number</label>
+            <input id="seed-phone" type="text" placeholder="+15551234567" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="seed-url">Profile / Archive URL</label>
+            <input id="seed-url" type="text" placeholder="https://linktr.ee/handle" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="seed-file">Image / Document (EXIF)</label>
+            <input id="seed-file" type="file" accept="image/*,.pdf,.docx" />
+          </div>
+        </div>
+
+        <div class="actions" style="justify-content:space-between;align-items:center;">
+          <div class="actions" style="align-items:center;gap:1rem;">
+            <span class="mono muted" id="matched-count">Fill one or more fields — matching tools highlight automatically.</span>
+            <label class="mono muted" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.78rem;cursor:pointer;">
+              <input type="checkbox" id="auto-pivot-toggle" />
+              Auto-Pivot (Depth 1)
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="btn-run-all">
+              Run All Applicable
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-init-only">
+              Init Session Only
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-clear-fields" title="Clear all target fields for a new scan">
+              Clear Fields
+            </button>
+            <button type="button" class="btn btn-accent" id="btn-analyze" disabled>
+              Analyze &amp; Build Report
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Live Tool Telemetry Grid -->
+    <section class="panel" aria-labelledby="tools-heading">
+      <div class="panel-head">
+        <h2 id="tools-heading">02 // Tool Telemetry &amp; Individual Controls</h2>
+        <div class="legend">
+          <span class="badge status-idle">idle</span>
+          <span class="badge status-queued">queued</span>
+          <span class="badge status-running">running</span>
+          <span class="badge status-completed">completed</span>
+          <span class="badge status-failed">failed</span>
+        </div>
+      </div>
+
+      <div class="live-feed-wrap" style="margin-bottom:1rem;">
+        <div class="panel-head" style="margin-bottom:0.4rem;">
+          <span class="mono muted" style="font-size:0.78rem;">LIVE TELEMETRY STREAM</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-feed">Clear</button>
+        </div>
+        <pre id="global-live-feed" class="log-box" style="max-height:170px;">Waiting for scan...</pre>
+      </div>
+
+      <div id="tools-grid" class="tools-grid"></div>
+    </section>
+
+    <!-- Agent Intelligence Report & Graphics -->
+    <section class="panel hidden" id="report-panel" aria-labelledby="report-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="report-heading">03 // Intelligence Dossier &amp; Visual Analysis</h2>
+          <p class="mono muted" id="report-engine"></p>
+          <p class="mono muted" id="report-coverage" style="font-size:0.76rem;margin-top:0.2rem;"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-accent btn-sm" id="btn-share-report">Share Dossier</button>
+          <button type="button" class="btn btn-ghost" id="btn-print-pdf">Print / Save PDF</button>
+          <button type="button" class="btn btn-ghost" id="btn-export-html">Export HTML</button>
+          <button type="button" class="btn btn-ghost" id="btn-export-md">Export Markdown</button>
+          <button type="button" class="btn btn-ghost" id="btn-export-json">Export JSON</button>
+        </div>
+      </div>
+
+      <!-- Unified Target Profile Card -->
+      <div class="profile-card" id="target-profile-card"></div>
+
+      <!-- Executive Agent Brief -->
+      <div class="brief-card">
+        <div class="brief-head">
+          <div class="brief-label" style="margin-bottom:0;">AGENT SYNTHESIS</div>
+          <div id="dossier-confidence-badge" class="dossier-conf-badge hidden"></div>
+        </div>
+        <p id="report-summary"></p>
+        <ul id="report-notes" class="notes-list hidden"></ul>
+      </div>
+
+      <!-- Cross-Account Attribute Clusters -->
+      <div class="clusters-card hidden" id="attribute-clusters-card">
+        <div class="brief-label" style="color:var(--emerald);">CROSS-ACCOUNT ATTRIBUTE CLUSTERS</div>
+        <div id="attribute-clusters-list" class="clusters-list"></div>
+      </div>
+
+      <!-- Graphics Row -->
+      <div class="charts-grid">
+        <article class="chart-card">
+          <h3>Evidence Confidence</h3>
+          <div id="chart-confidence" class="chart-box"></div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Platform Categories</h3>
+          <div id="chart-categories" class="chart-box"></div>
+        </article>
+
+        <article class="chart-card chart-wide">
+          <h3>Entity &amp; Pivot Correlation Graph</h3>
+          <div id="chart-graph" class="chart-box"></div>
+        </article>
+      </div>
+
+      <!-- Findings Table -->
+      <div class="sub-section">
+        <div class="panel-head" style="margin-bottom:0.6rem;">
+          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+            <h3 style="margin:0;">Confirmed &amp; Corroborated Accounts</h3>
+            <span class="pill hidden" id="filtered-links-pill" style="font-size:0.74rem;padding:0.18rem 0.6rem;color:var(--muted);"></span>
+          </div>
+          <div class="actions" style="align-items:center;">
+            <div class="actions" id="conf-filter-bar">
+              <button type="button" class="btn btn-primary btn-sm" data-conf-filter="ALL">All</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-conf-filter="VERIFIED" id="btn-filter-verified">Verified Only</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-conf-filter="Confirmed">Confirmed</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-conf-filter="Corroborated">Corroborated</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-conf-filter="Unverified">Unverified</button>
+            </div>
+            <input id="findings-search" type="text" placeholder="Filter platform, handle, metadata..." style="padding:0.35rem 0.6rem;font-size:0.8rem;min-width:210px;" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Category</th>
+                <th>Handle / URL</th>
+                <th>Extracted Metadata</th>
+                <th>Confidence &amp; Score</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="findings-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Timeline & Next Pivots -->
+      <div class="two-col">
+        <div class="sub-section">
+          <h3>Timeline &amp; Archival Notes</h3>
+          <ul id="timeline-list" class="timeline-list"></ul>
+        </div>
+
+        <div class="sub-section">
+          <h3>Recommended Next Pivots</h3>
+          <div id="pivots-list" class="pivots-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AI Provider & Model Settings Dialog -->
+  <dialog id="settings-dialog" class="modal">
+    <form method="dialog" class="modal-card">
+      <div class="panel-head">
+        <h2>Analysis Agent Settings</h2>
+        <button type="submit" class="btn btn-ghost" value="close">Close</button>
+      </div>
+      <p class="muted">
+        The built-in OSINT Correlation Engine runs with <strong>zero API keys</strong>.
+        Optionally select a local or cloud AI provider below. (Consumer web subscriptions like ChatGPT Plus / Claude Pro do not include API access; use an API key or local Ollama.)
+      </p>
+      <div class="field">
+        <label for="ai-provider">Provider</label>
+        <select id="ai-provider">
+          <option value="builtin">Built-in Correlation Engine (Zero-Key)</option>
+          <option value="ollama">Ollama (Local Open-Weights, Zero-Key)</option>
+          <option value="openrouter">OpenRouter (DeepSeek / Llama / Claude / etc.)</option>
+          <option value="openai">OpenAI / OpenAI-Compatible API</option>
+          <option value="anthropic">Anthropic (Claude API)</option>
+          <option value="gemini">Google Gemini API</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ai-model">Model (optional override)</label>
+        <input id="ai-model" type="text" placeholder="e.g. llama3.2, deepseek/deepseek-chat, gpt-4o-mini" autocomplete="off" />
+      </div>
+      <div class="field" id="ai-key-wrap">
+        <label for="ai-key-input">API Key (browser memory only; leave blank if set in env)</label>
+        <input id="ai-key-input" type="password" placeholder="sk-... / AIza..." autocomplete="off" />
+      </div>
+      <div class="field" id="ai-url-wrap">
+        <label for="ai-base-url">Base URL (optional, for Ollama or custom endpoint)</label>
+        <input id="ai-base-url" type="text" placeholder="http://127.0.0.1:11434" autocomplete="off" />
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-save-key">Save Settings</button>
+        <button type="button" class="btn btn-ghost" id="btn-clear-key">Reset to Built-in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
