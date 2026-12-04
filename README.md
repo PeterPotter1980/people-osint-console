@@ -21,14 +21,28 @@ People OSINT Console was just a personal project to combine all of the actually 
 - **Optional AI summaries:** The built-in intelligence engine works completely without AI keys, but if you want an AI-written narrative summary, you can optionally point **Agent Settings** to local **Ollama** (free, offline) or your own cloud AI key (OpenAI / compatible, Anthropic, Google Gemini, or OpenRouter).
 
 ---
+<img width="923" height="266" alt="Screenshot 2026-12-04 174214" src="https://github.com/user-attachments/assets/13dfc006-b571-4cf5-97a1-03d5b5b7da16" />
+<img width="276" height="428" alt="Screenshot 2026-12-04 175027" src="https://github.com/user-attachments/assets/5d0bb396-87b0-406b-81c5-d1ff8c56c381" />
+<img width="947" height="428" alt="Screenshot 2026-12-04 174836" src="https://github.com/user-attachments/assets/12dd1d94-6cbe-4807-a764-7c657dd94618" />
+<img width="947" height="422" alt="Screenshot 2026-12-04 174802" src="https://github.com/user-attachments/assets/94550e88-4c9b-4720-8978-09fb262d6c59" />
+<img width="908" height="354" alt="Screenshot 2026-12-04 174728" src="https://github.com/user-attachments/assets/577556a4-f6b4-4297-bdc6-ce9ebb8f7246" />
+<img width="872" height="310" alt="Screenshot 2026-12-04 174657" src="https://github.com/user-attachments/assets/717207bf-0610-4388-aeae-c3835cd3c626" />
+<img width="947" height="428" alt="Screenshot 2026-12-04 174626" src="https://github.com/user-attachments/assets/b2083328-547e-4c99-b884-0cc1ec6c5142" />
+<img width="947" height="350" alt="Screenshot 2026-12-04 174549" src="https://github.com/user-attachments/assets/ba29f637-51b5-43b6-b4ad-a0eff755be04" />
+<img width="947" height="411" alt="Screenshot 2026-12-04 174520" src="https://github.com/user-attachments/assets/4fcd696a-6c07-47fe-80e2-2e2da09d66cc" />
+<img width="911" height="428" alt="Screenshot 2026-12-04 174454" src="https://github.com/user-attachments/assets/892d0c75-956b-4e8e-b41d-246968c56486" />
+<img width="923" height="364" alt="Screenshot 2026-12-04 174424" src="https://github.com/user-attachments/assets/6bb0add2-8a9f-4792-ac07-6c0d4bbe3329" />
+<img width="923" height="266" alt="Screenshot 2026-12-04 174214" src="https://github.com/user-attachments/assets/3d836098-0e7c-4d43-bc3a-a1663f31cff7" />
+
+
 
 Using proven  Open-Source Tools (and slightly modifying them to weed out some of the noise)
 
 A big part of this project is giving credit where it's due. The Windows console wraps well-known open-source tools built by the security and OSINT community so you don't have to juggle a dozen command-line windows:
 
-- **Usernames & Accounts:** [Maigret](https://github.com/soxoj/maigret), [Sherlock](https://github.com/sherlock-project/sherlock), [Holehe](https://github.com/megadose/holehe), [Social-Analyzer](https://github.com/qeeqbox/social-analyzer), [User-Scanner](https://github.com/kaifcodec/user-scanner), [Socialscan](https://github.com/iojw/socialscan), [GHunt](https://github.com/mxrch/GHunt), [Instaloader](https://github.com/instaloader/instaloader)
-- **Phones:** [PhoneInfoga](https://github.com/sundowndev/phoneinfoga), [Ignorant](https://github.com/megadose/ignorant), and [Google libphonenumber](https://github.com/google/libphonenumber) (via `phonenumbers`)
-- **Web Archives, Video & Photos:** [Waybackpy](https://github.com/akamhy/waybackpy), [yt-dlp](https://github.com/yt-dlp/yt-dlp), and [ExifTool](https://exiftool.org/)
+- Usernames & Accounts: [Maigret](https://github.com/soxoj/maigret), [Sherlock](https://github.com/sherlock-project/sherlock), [Holehe](https://github.com/megadose/holehe), [Social-Analyzer](https://github.com/qeeqbox/social-analyzer), [User-Scanner](https://github.com/kaifcodec/user-scanner), [Socialscan](https://github.com/iojw/socialscan), [GHunt](https://github.com/mxrch/GHunt), [Instaloader](https://github.com/instaloader/instaloader)
+- Phones: [PhoneInfoga](https://github.com/sundowndev/phoneinfoga), [Ignorant](https://github.com/megadose/ignorant), and [Google libphonenumber](https://github.com/google/libphonenumber) (via `phonenumbers`)
+- Web Archives, Video & Photos:** [Waybackpy](https://github.com/akamhy/waybackpy), [yt-dlp](https://github.com/yt-dlp/yt-dlp), and [ExifTool](https://exiftool.org/)
 
 Running these tools raw often produces messy output, broken links, or false matches. I invested a fairly substantial amount of work into making their results cleaner and far more reliable:
 
