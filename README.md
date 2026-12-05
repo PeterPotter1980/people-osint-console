@@ -6,37 +6,36 @@ People OSINT Console puts all the messy, unorganized data that you get from usin
 
 Works natively on Windows (`PeopleOSINTConsole.exe`) and Android (`PeopleOSINT-android.apk`).
 
-> **Download the latest release:** [GitHub Releases](https://github.com/PeterPotter1980/people-osint-console/releases)
+**Download the latest release:** [GitHub Releases](https://github.com/PeterPotter1980/people-osint-console/releases)
 
 ---
 
-## Why Zero Sign-Up & Zero API Keys?
+Zero Sign-Up & Zero API Keys
 
-What I found when trying to use many of the "people search" tools was that they would eventually lock some info behind a paywall, require sighing up for an account, and/or force you to enter an API key to use the tools.  I hated that.
+What I found when trying to use many of the "people search" tools was that they would eventually lock some info behind a paywall, require signing up for an account, and/or force you to enter an API key to use the tools.  I hated that.
+
 People OSINT Console was just a personal project to combine all of the actually free, publicly accessible sources and tools into one place with one easy search.
 
-- No accounts to create and no login walls.
+- No accounts to create and no login requirements.
 - No paid API keys or subscriptions required to get full results.
 - Everything runs locally on your PC or Android device — your searches stay on your machine.
-- **Optional AI summaries:** The built-in intelligence engine works completely without AI keys, but if you want an AI-written narrative summary, you can optionally point **Agent Settings** to local **Ollama** (free, offline) or your own cloud AI key (OpenAI / compatible, Anthropic, Google Gemini, or OpenRouter).
+- **Optional AI summaries:** The built-in intelligence engine works completely without AI keys or without adding any Ai models, but if you want an AI-written narrative summary, you can optionally point **Agent Settings** to local **Ollama** (free, offline) or your own cloud AI key (OpenAI / compatible, Anthropic, Google Gemini, or OpenRouter).
+- **Note: regardless of whether you decide to add your own key or use a local model for the summary, that is only for the summary.  All of the scans and tools themselves run completely indepedant of any artificial intelligence.
 
 ---
 <img width="923" height="266" alt="Screenshot 2026-12-04 174214" src="https://github.com/user-attachments/assets/13dfc006-b571-4cf5-97a1-03d5b5b7da16" />
+<img width="923" height="364" alt="Screenshot 2026-12-04 174424" src="https://github.com/user-attachments/assets/6bb0add2-8a9f-4792-ac07-6c0d4bbe3329" />
 <img width="276" height="428" alt="Screenshot 2026-12-04 175027" src="https://github.com/user-attachments/assets/5d0bb396-87b0-406b-81c5-d1ff8c56c381" />
+<img width="911" height="428" alt="Screenshot 2026-12-04 174454" src="https://github.com/user-attachments/assets/892d0c75-956b-4e8e-b41d-246968c56486" />
 <img width="947" height="428" alt="Screenshot 2026-12-04 174836" src="https://github.com/user-attachments/assets/12dd1d94-6cbe-4807-a764-7c657dd94618" />
+<img width="947" height="411" alt="Screenshot 2026-12-04 174520" src="https://github.com/user-attachments/assets/4fcd696a-6c07-47fe-80e2-2e2da09d66cc" />
+<img width="947" height="350" alt="Screenshot 2026-12-04 174549" src="https://github.com/user-attachments/assets/ba29f637-51b5-43b6-b4ad-a0eff755be04" />
 <img width="947" height="422" alt="Screenshot 2026-12-04 174802" src="https://github.com/user-attachments/assets/94550e88-4c9b-4720-8978-09fb262d6c59" />
 <img width="908" height="354" alt="Screenshot 2026-12-04 174728" src="https://github.com/user-attachments/assets/577556a4-f6b4-4297-bdc6-ce9ebb8f7246" />
 <img width="872" height="310" alt="Screenshot 2026-12-04 174657" src="https://github.com/user-attachments/assets/717207bf-0610-4388-aeae-c3835cd3c626" />
 <img width="947" height="428" alt="Screenshot 2026-12-04 174626" src="https://github.com/user-attachments/assets/b2083328-547e-4c99-b884-0cc1ec6c5142" />
-<img width="947" height="350" alt="Screenshot 2026-12-04 174549" src="https://github.com/user-attachments/assets/ba29f637-51b5-43b6-b4ad-a0eff755be04" />
-<img width="947" height="411" alt="Screenshot 2026-12-04 174520" src="https://github.com/user-attachments/assets/4fcd696a-6c07-47fe-80e2-2e2da09d66cc" />
-<img width="911" height="428" alt="Screenshot 2026-12-04 174454" src="https://github.com/user-attachments/assets/892d0c75-956b-4e8e-b41d-246968c56486" />
-<img width="923" height="364" alt="Screenshot 2026-12-04 174424" src="https://github.com/user-attachments/assets/6bb0add2-8a9f-4792-ac07-6c0d4bbe3329" />
-<img width="923" height="266" alt="Screenshot 2026-12-04 174214" src="https://github.com/user-attachments/assets/3d836098-0e7c-4d43-bc3a-a1663f31cff7" />
 
-
-
-Using proven  Open-Source Tools (and slightly modifying them to weed out some of the noise)
+Using proven Open-Source Tools (and slightly modifying them to weed out some of the noise)
 
 A big part of this project is giving credit where it's due. The Windows console wraps well-known open-source tools built by the security and OSINT community so you don't have to juggle a dozen command-line windows:
 
@@ -44,19 +43,21 @@ A big part of this project is giving credit where it's due. The Windows console 
 - Phones: [PhoneInfoga](https://github.com/sundowndev/phoneinfoga), [Ignorant](https://github.com/megadose/ignorant), and [Google libphonenumber](https://github.com/google/libphonenumber) (via `phonenumbers`)
 - Web Archives, Video & Photos:** [Waybackpy](https://github.com/akamhy/waybackpy), [yt-dlp](https://github.com/yt-dlp/yt-dlp), and [ExifTool](https://exiftool.org/)
 
-Running these tools raw often produces messy output, broken links, or false matches. I invested a fairly substantial amount of work into making their results cleaner and far more reliable:
+Running these tools raw often produces messy output, broken links, or false matches. It quickly turns into a massive amount of unrelated data and people that have no relation to the intended target, which makes the process time consuming and difficult.  I invested a fairly substantial amount of work into making their results cleaner and far more reliable:
 
-- Stopped recursive handle spirals: Some of the scanners chase every username they stumble across, turning one person's lookup into hundreds of unrelated strangers. The scope has been lcked down to match  rules so the results come out as your actual target.
+- Stopped recursive handle spirals: Some of the scanners chase every username they stumble across, turning one person's lookup into hundreds of unrelated strangers. The scope has been locked down to match  rules so the results come out as your actual target.
+  
 - Fixed broken parsers & filtered out noise: Patched output parsers, stripped out known false-positive sites, bot walls, and dead pages, and verify every clickable link live before showing it in the final profile report.
+  
 - Built-in automatic fallbacks: When an external service rate-limits or stalls, the console adapts automatically. One example is falling back to the Archive.org Availability API when Wayback Machine throttles requests, and running Sherlock in offline mode (`sherlock --local`) so scans don't hang on remote list fetches.
 
 ---
 
-** I ADDED A FEW CUSTOM TOOLS THAT I WASN'T ABLE TO FIND ANYWHERE ELSE
+** Custom Tools I added that I could not find anywhere else **
 
 Alongside the community tools, People OSINT Console includes custom-built scanners and an on-device analysis engine.  No signing up for anything, it is ready to go immediately and zero keys.
 
-- 5-Source Breach & Exposure Checker
+1. 5-Source Breach & Exposure Checker
 Checks five public exposure sources in parallel: **XposedOrNot**, **LeakCheck Public**, **Hudson Rock** (infostealer intelligence), redacted **ProxyNova COMB** lookups, and **GitHub / Grep.app** public code leaks. For safety and privacy, this reports **exposure metadata only** (breach names, dates, and what types of fields were exposed) — it never displays raw passwords.
 
 2. Web People Search & Public Records
@@ -79,6 +80,8 @@ Instead of dumping walls of raw text, the built-in analyzer correlates everythin
 - **Verified-Only Filter:** One toggle hides unconfirmed noise so you only see verified hits.
 - **Flexible Exports:** Save or share your report as **Markdown**, **HTML**, **JSON**, or **Print / PDF**.
 
+5. Optional Auto-Pivot Option Prior to Scan & Manual Pivots After Scans Including Recommended Google Dork Pivots Based on Initial Scan Results
+
 ---
 
 ## Quick Start
@@ -86,18 +89,23 @@ Instead of dumping walls of raw text, the built-in analyzer correlates everythin
 ### Windows (`PeopleOSINTConsole.exe`)
 
 1. Download **`PeopleOSINTConsole.exe`** from the [Releases](https://github.com/PeterPotter1980/people-osint-console/releases) page.
+
 2. **Double-click** `PeopleOSINTConsole.exe` — the console starts locally and opens in your web browser automatically.
+
 3. **Start scanning right away:** All built-in custom scanners (breach exposure, public records, web people search, PGP keyservers, rich profiles, domain intel, and offline phone lookup) work immediately with zero extra setup.
+
 4. Add the optional community CLI tools in one click: Click the **Install Missing Prerequisites** button inside the app's setup banner (or run `PeopleOSINTConsole.exe --install-deps` in a terminal) to automatically install `maigret`, `sherlock`, `holehe`, `phoneinfoga`, `exiftool`, and the rest of the external tools.
+
 5. Optional extras
    - Gmail enrichment: If you want deeper Google account lookups, run `ghunt login` once in a terminal after prerequisites are installed.
    - AI-written summaries: Open **Agent Settings** inside the app to connect a local **Ollama** model or paste your own OpenAI, Anthropic, Gemini, or OpenRouter key.
 
 ---
 
-Android (`PeopleOSINT-android.apk`)
+## Android (`PeopleOSINT-android.apk`)
 
 1. Download PeopleOSINT-android.apk from the [Releases](https://github.com/PeterPotter1980/people-osint-console/releases) page on your phone and install it (allow installing apps from your browser/files app if prompted).
+
 2. Open People OSINT Console — no PC, no remote server, and no Termux required.
 
 Everything runs directly on your device:
